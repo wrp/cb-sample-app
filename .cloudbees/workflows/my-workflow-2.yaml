@@ -22,3 +22,9 @@ jobs:
         go test -v ./...
     - name: Scan with SonarQube bundled action
       uses: https://github.com/cloudbees-io/sonarqube-bundled-sast-scan-code@v1
+    - name: Set up Docker Hub registry
+      uses: https://github.com/cloudbees-io/configure-oci-credentials@v1
+      with:
+        registry: index.docker.io
+        username: ${{ vars.QUICKSTART_DOCKER_USERNAME }}
+        password: ${{ secrets.QUICKSTART_DOCKER_TOKEN }}
